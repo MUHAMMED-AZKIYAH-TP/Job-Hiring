@@ -1,0 +1,32 @@
+{% extends 'base/base.html' %}
+
+{% load static %}
+
+{% block container %}
+
+
+    <section class="grid grid-cols-1 md:grid-cols-2  h-screen">
+        <div class="col-span-1 hidden md:flex">
+            <img src="{% static 'images/breadcrumb/breadcrumb-bg.jpg' %}" class="h-[85vh] ml-11 mt-11 rounded-tl-[50px] rounded-br-[50px] rounded-tr-xl rounded-bl-xl" alt="images">
+        </div>
+        <div class="col-span-1 h-screen flex justify-center items-center">
+           <div class="text-center">
+            <h1 class="text-[32px] font-bold mb-5 text-black">LOGIN NOW</h1>
+            <p class="w-[90%] md:w-[70%] m-auto mb-5">We help thousands of skilled professionals land great jobs by matching their talents with top-quality opportunities. <br> Our platform makes it easy to find work that fits your passion and skills</p>
+            <form action="" method="post" class="w-[90%] md:w-[70%] m-auto">
+                {% csrf_token %}
+                <input type="text" name="email" placeholder="Enter your email" class="w-full outline-none border rounded-2xl py-3 px-5 mb-5">
+                <input type="password" name="password" placeholder="Enter your password" class="w-full outline-none border rounded-2xl py-3 px-5 mb-5">
+                <button type="submit" class="py-3 px-5 bg-blue-500 text-white text-[14px] font-semibold rounded-2xl">LOGIN</button>
+            </form>
+            {% if error %}
+            <p class="mt-5 text-[14px] text-red-600">{{message}}</p>
+            {% endif %}
+            <p class="text-[14px] mt-5">Don't have an Account? <a href="{% url 'web:register' %}" class="text-blue-500"> Sign Up</a></p>
+           </div>
+        </div>
+    </section>
+
+
+
+{% endblock %}

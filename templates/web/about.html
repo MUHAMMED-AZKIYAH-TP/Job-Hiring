@@ -1,0 +1,80 @@
+{% extends "base/base.html"  %}
+
+{% load static %}
+
+{% block container %}
+
+    {% include "includes/header.html" %}
+
+    <section class="relative h-[200px] md:h-[200px] flex items-center justify-center bg-cover bg-center bg-no-repeat" style="background-image: url('./images/aboutbag.webp');">
+        <!-- Blue overlay -->
+        <div class="absolute inset-0 bg-blue-900 opacity-80"></div>
+        <!-- Content -->
+        <h2 class="relative text-white text-3xl md:text-4xl font-bold z-10">About Us</h2>
+    </section>
+
+    <section class="bg-white py-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12 px-6">
+            
+            <!-- Text Content -->
+            <div>
+                <p class="text-pink-600 text-sm font-semibold uppercase mb-2">What we are doing</p>
+                <h2 class="text-4xl font-extrabold text-gray-900 leading-tight mb-6">
+                    24k Talented people <br />
+                    are getting Jobs
+                </h2>
+
+                <p class="font-semibold text-gray-800 mb-4">
+                    We help thousands of skilled professionals land great jobs by matching their talents with top-quality opportunities. <br> Our platform makes it easy to find work that fits your passion and skills
+                </p>
+
+                <p class="text-gray-600 mb-6">
+                    We are committed to helping individuals find their dream careers by making the job application process simple and effective. <br> Our platform connects talent with top companies, ensuring a smooth hiring experience from start to finish.
+                </p>
+
+                <a href="#" class="inline-block bg-pink-600 hover:bg-pink-700 text-white text-sm font-semibold px-6 py-3 rounded transition">
+                    Post A Job
+                </a>
+            </div>
+
+            <!-- Image and Badge -->
+            <div class="relative">
+                <img src="{% static 'images/aboutman.webp' %}" alt="Smiling Businessman" class="w-full rounded-lg shadow-md object-cover" />
+                <div class="absolute bottom-0 left-0 bg-blue-900 text-white px-6 py-4 rounded-tr-lg">
+                    <span class="block text-sm">Since</span>
+                    <span class="text-3xl font-bold">1994</span>
+                </div>
+            </div>  
+        </div>
+    </section>
+
+    <section class="bg-blue-900 py-20 text-white">
+        <div class="text-center mb-12">
+            <h6 class="text-pink-500 uppercase text-sm font-semibold mb-2">Apply Process</h6>
+            <h2 class="text-3xl font-bold">How it works</h2>
+        </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-6">
+            <!-- Step 1 -->
+            <div class="text-center p-6 bg-blue-800 rounded-lg shadow">
+                <div class="text-4xl mb-4">🔍</div>
+                <h4 class="text-xl font-semibold mb-2">1. Search a job</h4>
+                <p class="text-sm text-gray-300">Search your dream job from thousands of available options.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="text-center p-6 bg-blue-800 rounded-lg shadow">
+                <div class="text-4xl mb-4">📝</div>
+                <h4 class="text-xl font-semibold mb-2">2. Apply for job</h4>
+                <p class="text-sm text-gray-300">Submit your resume and apply instantly to openings.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="text-center p-6 bg-blue-800 rounded-lg shadow">
+                <div class="text-4xl mb-4">💼</div>
+                <h4 class="text-xl font-semibold mb-2">3. Get your job</h4>
+                <p class="text-sm text-gray-300">Hear back from recruiters and get hired quickly.</p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'includes/footer.html' %}
+
+{% endblock %}

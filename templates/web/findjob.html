@@ -1,0 +1,210 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block container %}
+
+        {% include "includes/header.html" %}
+        <section class="bg-blue-900 text-white py-12 rounded-b-xl">
+            <div class="container mx-auto text-center">
+                <h1 class="text-4xl font-bold mb-2">Get Your Job</h1>
+                <p class="text-gray-200">Search and filter jobs that match your profile</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 mt-7 gap-4 mr-12 ml-9">
+                <div class="flex items-center text-gray-800 text-base font-semibold">
+                    <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 5a1 1 0 000 2h14a1 1 0 100-2H3zm3 5a1 1 0 000 2h8a1 1 0 100-2H6zm4 5a1 1 0 000 2h0a1 1 0 100-2z" />
+                    </svg>
+                    Filter Jobs
+                </div>
+                <p class="text-gray-800 text-[20px] font-semibold mr-[650px]">Jobs</p>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Filter Sidebar -->
+            <aside class="w-full md:w-64 order-1 md:order-1">
+                <div class="bg-white p-6 shadow rounded">
+                    <form method="get" action="{% url 'web:findjob' %}" class="space-y-6 bg-white">
+                        <!-- Job Category -->
+                        <div>
+                            <label class="block font-semibold mb-2">Job Category</label>
+                            <select name="category" class="w-full border p-2 rounded">
+                                <option value="All">All Categories</option>
+                                {% for cat in categories %}
+                                    <option value="{{ cat.name }}" {% if selected_category == cat.name %}selected{% endif %}>{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Job Type -->
+                        <div>
+                            <label class="block font-semibold mb-2">Job Type</label>
+                            {% for type in job_types %}
+                                <label class="flex  items-center mr-4 mb-1">
+                                    <input type="checkbox" name="job_type" value="{{ type }}" {% if type in selected_types %}checked{% endif %} class="mr-2">
+                                    {{ type }}
+                                </label>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Location -->
+                        <div>
+                            <label class="block font-semibold mb-2">Location</label>
+                            <select name="location" class="w-full border p-2 rounded">
+                                <option value="Anywhere">Anywhere</option>
+                                {% for loc in job_locations %}
+                                    <option value="{{ loc.location_name }}" {% if selected_location == loc.location_name %}selected{% endif %}>{{ loc.location_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Experience -->
+                        <div>
+                            <label class="block font-semibold mb-2">Experience</label>
+                            {% for exp in experience_levels %}
+                                <label class="flex items-center mr-4 mb-1">
+                                    <input type="checkbox" name="experience" value="{{ exp }}" {% if exp in selected_experience %}checked{% endif %} class="mr-2">
+                                    {{ exp }}
+                                </label>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Apply Filters</button>
+                    </form>
+                </div>
+                
+            </aside>
+
+            <!-- Job Listings -->
+            <div class="col-span-1 md:col-span-2 space-y-6 order-2">
+                {% for job in instances %}
+                <div class="bg-white shadow-md p-6 rounded-lg space-y-4 hover:shadow-lg transition duration-300">
+                    
+                    <!-- Job Header -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <img src="{{ job.company.logo.url }}" class="w-14 h-14 rounded-full border-4 border-gray-200" alt="Company Logo">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">{{ job.title }}</h3>
+                                <p class="text-sm text-gray-600">{{ job.company.name }}</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'web:apply_job' id=job.id %}"
+                        class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-full transition w-full md:w-auto text-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 4v16m8-8H4" />
+                            </svg>
+                            Apply Now
+                        </a>
+                    </div>
+
+                    <!-- Job Info -->
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>📍 {{ job.job_location.location_name }}</p>
+                        <p>💰 ₹ {{ job.salary_min }} - ₹ {{ job.salary_max }} / month</p>
+                    </div>
+
+                    <!-- Skills -->
+                    {% if job.skills.all %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Skills Required:</label>
+                        {% for item in job.skills.all %}
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full mr-2 mb-2 border border-blue-300">
+                            {{ item.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Benefits -->
+                    {% if job.benefits.all %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Benefits:</label>
+                        {% for item in job.benefits.all %}
+                        <span class="inline-block bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full mr-2 mb-2 border border-green-300">
+                            {{ item.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Education -->
+                    {% if job.education.all %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Education Required:</label>
+                        {% for item in job.education.all %}
+                        <span class="inline-block bg-purple-100 text-purple-800 text-xs font-medium px-3 py-1 rounded-full mr-2 mb-2 border border-purple-300">
+                            {{ item.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Profile Sidebar -->
+            <div class="order-3 md:order-3">
+                <div class="bg-white shadow p-6 rounded">
+                    <form method="post" enctype="multipart/form-data" id="profile_form">
+                        {% csrf_token %}
+                        <label for="photo-upload" class="inline-block">
+                            <img id="profile-preview"
+                                src="{{ profile.profile_photo.url|default:'/static/images/profile.png' }}"
+                                alt="Profile Photo"
+                                class="w-32 h-32 rounded-full object-cover cursor-pointer border-2 border-blue-200 hover:bg-blue-700 shadow-md mx-auto ml-[80px]" />
+                        </label>
+                        <input type="file" name="profile_photo" id="photo-upload" accept="image/*" class="hidden" onchange="loadPreview(this)">
+                    </form>
+                    <div class="bg-gray-50 shadow-md rounded-lg mt-4 text-center">
+                        <div class="flex justify-center gap-6 items-center">
+                            <h2 class="text-xl font-bold mt-4">{{ profile.full_name }}</h2>
+                            <button onclick="openModal('personalInfoModal')">
+                                <i class="fa-solid fa-pen-to-square mt-4"></i>
+                            </button>
+                        </div>
+                        <p class="text-gray-600 mt-5">{{ profile.phone }} | {{ profile.location }}</p>
+                        <div class="flex justify-center space-x-4 mt-6 text-sm text-blue-600">
+                            {% if profile.linkedin_url %}
+                                <a href="{{ profile.linkedin_url }}" target="_blank" class="hover:underline mb-6">LinkedIn</a>
+                            {% endif %}
+                            {% if profile.github_url %}
+                                <a href="{{ profile.github_url }}" target="_blank" class="hover:underline mb-6">GitHub</a>
+                            {% endif %}
+                            {% if profile.portfolio_url %}
+                                <a href="{{ profile.portfolio_url }}" target="_blank" class="hover:underline mb-6">Portfolio</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+            <div class="flex justify-center mt-7 mb-7">
+                <nav class="inline-flex">
+                    {% if instances.has_previous %}
+                        <a href="?page={{ instances.previous_page_number }}" class="px-4 py-2 border text-gray-700 hover:bg-blue-600 hover:text-white rounded-xl mr-2">&lt;</a>
+                    {% endif %}
+
+                    {% for num in instances.paginator.page_range %}
+                        {% if instances.number == num %}
+                            <a href="?page={{ num }}" class="px-4 py-2 border bg-blue-600 text-white rounded-xl mr-2">{{ num }}</a>
+                        {% else %}
+                            <a href="?page={{ num }}" class="px-4 py-2 border text-gray-700 hover:bg-blue-600 hover:text-white rounded-xl mr-2">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if instances.has_next %}
+                        <a href="?page={{ instances.next_page_number }}" class="px-4 py-2 border text-gray-700 hover:bg-blue-600 hover:text-white rounded-xl mr-2">&gt;</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+
+        {% include "includes/footer.html" %}
+
+{% endblock %}

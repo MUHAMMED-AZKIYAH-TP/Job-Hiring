@@ -1,0 +1,99 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block container %}
+
+    <div class="max-w-5xl mx-auto px-4 py-10">
+        <div class="bg-white shadow-lg rounded-lg p-8">
+            <h2 class="text-2xl font-bold mb-6 text-center">Create / Edit Your Profile</h2>
+
+            {% if errors %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 mb-4 rounded">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" class="space-y-8">
+                {% csrf_token %}
+
+                <!-- Section 1: Personal Info -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">👤 Personal Information</h3>
+
+                    <div class="flex flex-col items-center space-y-4">
+                        <label for="photo-upload" class="cursor-pointer">
+                            <img id="profile-preview"
+                                src="{{ profile.profile_photo.url|default:'/static/images/profile.png' }}"
+                                alt="Profile Photo"
+                                class="w-32 h-32 rounded-full object-cover border-2 border-gray-300 mt-5 mb-5" />
+                        </label>
+                        <input type="file" name="profile_photo" id="photo-upload"  class="hidden" accept="image/*"  onchange="loadPreview(event)">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {{ form.full_name }}
+                        {{ form.phone }}
+                        {{ form.location }}
+                        {{ form.linkedin_url }}
+                        {{ form.portfolio_url }}
+                        {{ form.github_url }}
+                    </div>
+                </div>
+
+                <!-- Section 2: Summary -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">📝 Professional Summary</h3>
+                    {{ form.summary}}
+                </div>
+
+                <!-- Section 3: Education -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">🎓 Education</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {{ form.degree}}
+                        {{ form.institution}}
+                        {{ form.graduation_year}}
+                        {{ form.cgpa}}
+                    </div>
+                </div>
+
+                <!-- Section 4: Work Experience -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">💼 Experience</h3>
+                    {{ form.experience_years}}
+                </div>
+
+                <!-- Section 5: Skills, Projects, Certifications -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">📚 Skills & Projects</h3>
+                    {{ form.skills}}
+                    {{ form.projects}}
+                    {{ form.certifications}}
+                    {{ form.languages}}
+                </div>
+
+                <!-- Section 6: Job Preferences -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">🎯 Job Preferences</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {{ form.preferred_role}}
+                        {{ form.preferred_location}}
+                        {{ form.expected_salary}}
+                        {{ form.availability}}
+                    </div>
+                </div>
+
+                <!-- Section 7: Resume Upload -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2">📎 Resume</h3>
+                    {{ form.resume}}
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">
+                        Save Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

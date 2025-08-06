@@ -1,0 +1,84 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block container %}
+
+  {% include 'includes/header.html' %}
+
+    <!-- Hero Section -->
+    <section class="bg-blue-50 py-16">
+      <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 px-4">
+        <div class="mr-[20px] ml-9">
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 text-gray-900">Find Your Career <br>to Make a Better Life</h1>
+          <p class="text-gray-600 mb-6">Create a beautiful career by choosing jobs from this website. We offer lots of job opportunities to make your life easier.</p>
+
+          <!-- Search Form -->
+          <div class="bg-white p-4 rounded-lg shadow border max-w-4xl mx-auto">
+            <form method="post" action="" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              {% csrf_token %}
+              <div>
+                <input type="text" name="what" id="what" placeholder="What jobs you want?" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500" value="{{ request.GET.what }}">
+              </div>
+              <div>
+                <input type="text" name="where" id="where" placeholder="Where is your location?" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500" value="{{ request.GET.where }}">
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="w-full bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Find Job</button>
+              </div>
+            </form>
+          </div>
+        
+          <!-- Job Search Results -->
+          {% if jobs %}
+          <div class="mt-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Search Results:</h2>
+            <ul class="space-y-4">
+              {% for job in jobs %}
+              <li class="bg-white shadow p-4 rounded border">
+                <h3 class="text-lg font-bold text-gray-800">{{ job.title }}</h3>
+                <p class="text-sm text-gray-500">{{ job.location }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% elif request.GET.what or request.GET.where %}
+          <div class="mt-8">
+            <p class="text-gray-500 italic">No jobs found for your search.</p>
+          </div>
+          {% endif %}
+        </div>
+      
+        <!-- Hero Image -->
+        <div>
+          <img src="{% static 'images/hero/hero-image.png' %}" alt="Job search" class="w-[690px] h-[75vh] rounded-[2rem] shadow" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-10">Browse Top Categories</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mr-9 ml-9">
+          {% for category in categories %}
+          <a href="{% url 'web:findjob' %}?category={{ category.id }}">
+            <div class="border border-green-100 p-6 rounded text-center hover:shadow transition">
+              <img src="{{ category.logo.url }}" alt="{{ category.name }}" class="mx-auto mb-4 h-12">
+              <h3 class="text-lg font-medium text-gray-800">{{ category.name }}</h3>
+              <p class="text-pink-500">(653)</p>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        <div class="mt-10">
+          <a href="{% url 'web:findjob' %}" class="inline-block px-6 py-2 border border-blue-400 text-blue-500 rounded hover:bg-blue-50 font-medium text-sm transition">BROWSE ALL SECTORS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+
+
+{% endblock %}
+
+

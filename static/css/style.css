@@ -1,0 +1,25 @@
+
+.modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center;
+}
+.modal-box {
+  @apply bg-white p-6 rounded-lg w-full max-w-xl relative shadow-lg;
+}
+.close-btn {
+  @apply absolute top-2 right-4 text-xl font-bold text-gray-600;
+}
+.form-input, .form-textarea {
+  @apply w-full mb-4 p-2 border rounded;
+}
+.modal-actions {
+  @apply flex justify-end gap-2;
+}
+.btn-cancel {
+  @apply px-4 py-2 bg-gray-300 rounded;
+}
+.btn-save {
+  @apply px-4 py-2 bg-blue-600 text-white rounded;
+}
+
+
+ 
